@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إدارة الدوام والمعاهد</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <header>
+    <h1>إدارة الدوام والمعاهد</h1>
+  </header>
+
+  <main>
+    <div class="container">
+      <!-- إدارة المعاهد -->
+      <section class="card">
+        <h2>إدارة المعاهد والأجور</h2>
+        <form id="institute-form">
+          <input type="text" id="inst-name" placeholder="اسم المعهد" required>
+          <input type="number" id="inst-rate" placeholder="بدل الساعة" required>
+          <select id="inst-currency">
+            <option value="LBP">ليرة لبنانية</option>
+            <option value="USD">دولار أمريكي</option>
+          </select>
+          <label><input type="checkbox" id="inst-official"> معهد رسمي</label>
+          <button type="submit">إضافة المعهد</button>
+        </form>
+        <ul id="institutes-list"></ul>
+      </section>
+
+      <!-- إدارة الحصص -->
+      <section class="card">
+        <h2>إدارة الحصص اليومية</h2>
+        <form id="lesson-form">
+          <input type="date" id="lesson-date" required>
+          <select id="lesson-type">
+            <option value="نهاري">دوام نهاري</option>
+            <option value="مسائي">دوام مسائي</option>
+          </select>
+          <select id="lesson-inst" required>
+            <option disabled selected>اختر المعهد</option>
+          </select>
+          <input type="number" id="lesson-hours" step="0.5" placeholder="عدد الساعات" required>
+          <button type="submit">إضافة الحصة</button>
+        </form>
+
+        <table id="lessons-table">
+          <thead>
+            <tr>
+              <th>التاريخ</th>
+              <th>المعهد</th>
+              <th>الدوام</th>
+              <th>الساعات</th>
+              <th>الأجر التقديري</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- الملخص الشهري -->
+    <section class="summary">
+      <h2>الملخص الشهري</h2>
+      <table id="summary-table">
+        <thead>
+          <tr>
+            <th>المعهد</th>
+            <th>النوع</th>
+            <th>مجموع الساعات</th>
+            <th>مجموع الأجور</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+        <tfoot>
+          <tr class="total">
+            <td colspan="2">المجموع الكلي الرسمي</td>
+            <td id="official-hours">0</td>
+            <td id="official-total">0 LBP</td>
+          </tr>
+          <tr class="total">
+            <td colspan="2">المجموع الكلي</td>
+            <td id="all-hours">0</td>
+            <td id="all-total">0</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker
+      .register("./sw.js")
+      .then(() => console.log("✅ Service Worker مسجل"))
+      .catch(err => console.error("❌ فشل تسجيل SW:", err));
+  }
+</script>
+
+</body>
+</html>
